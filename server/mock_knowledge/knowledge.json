@@ -1,0 +1,122 @@
+{
+  "troubleshootingSteps": [
+    {
+      "title": "Verify Customer Account & Shop ID",
+      "description": "Confirm customer identity and locate their account in the system",
+      "estimatedTime": "1 min",
+      "keywords": ["account", "shop", "id", "kenneth", "phone", "verify"],
+      "basePriority": 10,
+      "category": "account_verification"
+    },
+    {
+      "title": "Verify printer is powered on",
+      "description": "Check that the Epson TMm30 printer is plugged in and the power light is green",
+      "estimatedTime": "1 min",
+      "keywords": ["tmm30", "printer", "power", "on", "light", "green", "epson"],
+      "basePriority": 9,
+      "category": "printer_hardware"
+    },
+    {
+      "title": "Check iPad connected to Slice WiFi",
+      "description": "Verify the iPad is connected to the correct Slice WiFi network",
+      "estimatedTime": "1 min",
+      "keywords": ["ipad", "wifi", "slice", "network", "connected", "slicenetwork"],
+      "basePriority": 8,
+      "category": "network_connection"
+    },
+    {
+      "title": "Reboot the Epson TMm30 printer",
+      "description": "Unplug the printer for 10 seconds, then plug it back in",
+      "estimatedTime": "2 min",
+      "keywords": ["reboot", "restart", "unplug", "tmm30", "printer", "power cycle"],
+      "basePriority": 7,
+      "category": "printer_hardware"
+    },
+    {
+      "title": "Go to Settings > Printers in Slice app",
+      "description": "Navigate to the printer settings within the Slice register application",
+      "estimatedTime": "1 min",
+      "keywords": ["settings", "printers", "slice", "app", "navigate"],
+      "basePriority": 6,
+      "category": "app_navigation"
+    },
+    {
+      "title": "Tap 'Discover Printers' button",
+      "description": "Use the printer discovery feature to find nearby printers",
+      "estimatedTime": "2 min",
+      "keywords": ["discover", "printers", "button", "tap", "find"],
+      "basePriority": 5,
+      "category": "printer_discovery"
+    },
+    {
+      "title": "Connect to discovered TMm30 printer",
+      "description": "Select and connect to the TMm30 printer from the discovered list",
+      "estimatedTime": "1 min",
+      "keywords": ["connect", "tmm30", "discovered", "select", "found"],
+      "basePriority": 4,
+      "category": "printer_connection"
+    },
+    {
+      "title": "Print test receipt to verify",
+      "description": "Print a test receipt to confirm the printer is working properly",
+      "estimatedTime": "1 min",
+      "keywords": ["print", "test", "receipt", "verify", "printing"],
+      "basePriority": 3,
+      "category": "printer_testing"
+    },
+    {
+      "title": "Check printer USB/Bluetooth connection",
+      "description": "Verify physical or wireless connection between iPad and printer",
+      "estimatedTime": "2 min",
+      "keywords": ["usb", "bluetooth", "connection", "wireless", "cable"],
+      "basePriority": 2,
+      "category": "printer_hardware"
+    }
+  ],
+  "knowledgeBase": {
+    "verifone_terminal": {
+      "commonIssues": [
+        "Power connection problems",
+        "Network connectivity issues",
+        "Software glitches requiring restart",
+        "Ethernet cable damage"
+      ],
+      "quickFixes": [
+        "Power cycle terminal",
+        "Check all cable connections",
+        "Restart network equipment"
+      ]
+    },
+    "network_issues": {
+      "commonIssues": [
+        "ISP outages",
+        "Router configuration problems",
+        "Ethernet cable issues",
+        "Bandwidth limitations"
+      ],
+      "quickFixes": [
+        "Restart router and modem",
+        "Check cable connections",
+        "Test with other devices"
+      ]
+    },
+    "pos_sync": {
+      "commonIssues": [
+        "API connection timeouts",
+        "Order synchronization delays",
+        "Authentication failures",
+        "Database connectivity issues"
+      ],
+      "quickFixes": [
+        "Restart POS software",
+        "Check internet connection",
+        "Verify account credentials"
+      ]
+    }
+  },
+  "escalationTriggers": {
+    "sentimentThreshold": -0.5,
+    "maxAttemptsBeforeEscalation": 3,
+    "timeThreshold": 600
+  }
+}

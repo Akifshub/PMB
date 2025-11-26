@@ -1,0 +1,22 @@
+{
+  "name": "pmb-server",
+  "version": "1.0.0",
+  "description": "Pick My Brain - AI Support Agent Backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.4",
+    "sentiment": "^5.0.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": ["ai", "support", "real-time", "sentiment"],
+  "author": "PMB Team",
+  "license": "MIT"
+}

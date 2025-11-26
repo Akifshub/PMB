@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "ifNJM4xesjx032HqAAAC",
+    "startTime": "2025-11-26T01:32:01.650Z",
+    "endTime": "2025-11-26T01:32:32.523Z",
+    "duration": 31,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 8,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Check Terminal Power",
+        "completed": false
+      },
+      {
+        "title": "Restart Terminal",
+        "completed": false
+      },
+      {
+        "title": "Check Network Connection",
+        "completed": false
+      },
+      {
+        "title": "Restart Router/Modem",
+        "completed": false
+      },
+      {
+        "title": "Test Internet Speed",
+        "completed": false
+      },
+      {
+        "title": "Check POS Integration",
+        "completed": false
+      },
+      {
+        "title": "Update Terminal Software",
+        "completed": false
+      },
+      {
+        "title": "Contact Payment Processor",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "ifNJM4xesjx032HqAAAC",
+    "startTime": "2025-11-26T01:34:29.238Z",
+    "endTime": "2025-11-26T01:35:00.450Z",
+    "duration": 31,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 8,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Check Terminal Power",
+        "completed": false
+      },
+      {
+        "title": "Restart Terminal",
+        "completed": false
+      },
+      {
+        "title": "Check Network Connection",
+        "completed": false
+      },
+      {
+        "title": "Restart Router/Modem",
+        "completed": false
+      },
+      {
+        "title": "Test Internet Speed",
+        "completed": false
+      },
+      {
+        "title": "Check POS Integration",
+        "completed": false
+      },
+      {
+        "title": "Update Terminal Software",
+        "completed": false
+      },
+      {
+        "title": "Contact Payment Processor",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "-7WboEhZrRmVMVWMAAAF",
+    "startTime": "2025-11-26T01:38:52.044Z",
+    "endTime": "2025-11-26T01:38:53.075Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 8,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Check Terminal Power",
+        "completed": false
+      },
+      {
+        "title": "Restart Terminal",
+        "completed": false
+      },
+      {
+        "title": "Check Network Connection",
+        "completed": false
+      },
+      {
+        "title": "Restart Router/Modem",
+        "completed": false
+      },
+      {
+        "title": "Test Internet Speed",
+        "completed": false
+      },
+      {
+        "title": "Check POS Integration",
+        "completed": false
+      },
+      {
+        "title": "Update Terminal Software",
+        "completed": false
+      },
+      {
+        "title": "Contact Payment Processor",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "VCGetziAyn1d-JcLAAAY",
+    "startTime": "2025-11-26T01:39:28.442Z",
+    "endTime": "2025-11-26T01:39:29.454Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 8,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Check Terminal Power",
+        "completed": false
+      },
+      {
+        "title": "Restart Terminal",
+        "completed": false
+      },
+      {
+        "title": "Check Network Connection",
+        "completed": false
+      },
+      {
+        "title": "Restart Router/Modem",
+        "completed": false
+      },
+      {
+        "title": "Test Internet Speed",
+        "completed": false
+      },
+      {
+        "title": "Check POS Integration",
+        "completed": false
+      },
+      {
+        "title": "Update Terminal Software",
+        "completed": false
+      },
+      {
+        "title": "Contact Payment Processor",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "LqC2L4Yi9zSanjP6AACO",
+    "startTime": "2025-11-26T01:45:29.118Z",
+    "endTime": "2025-11-26T01:45:30.142Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 8,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "stiO7oLU8wYERxAYAADo",
+    "startTime": "2025-11-26T01:46:14.502Z",
+    "endTime": "2025-11-26T01:46:15.538Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 8,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "IPtH_0JrnBfPB1DiAACh",
+    "startTime": "2025-11-26T01:46:35.648Z",
+    "endTime": "2025-11-26T01:46:36.670Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 8,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "1K0VD7bItOP3n6X9AAAC",
+    "startTime": "2025-11-26T01:55:40.172Z",
+    "endTime": "2025-11-26T01:55:41.208Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "fDYYF6fao9jQ3qA2AAAX",
+    "startTime": "2025-11-26T01:55:56.025Z",
+    "endTime": "2025-11-26T01:55:57.044Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "r5B48TB5NbEdEm17AABP",
+    "startTime": "2025-11-26T01:56:26.307Z",
+    "endTime": "2025-11-26T01:56:27.336Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "ZFEjlngsN5hfSSN7AABi",
+    "startTime": "2025-11-26T01:56:50.399Z",
+    "endTime": "2025-11-26T01:56:51.427Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "X2T1LJKGvLvsPpDGAAAG",
+    "startTime": "2025-11-26T02:08:09.910Z",
+    "endTime": "2025-11-26T02:08:10.952Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "K4rxFB67WH8vGtWIAAAh",
+    "startTime": "2025-11-26T02:08:35.146Z",
+    "endTime": "2025-11-26T02:08:36.167Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "a8GNZdQNgdNI4BDYAAAG",
+    "startTime": "2025-11-26T02:30:01.224Z",
+    "endTime": "2025-11-26T02:30:02.270Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "BER_utimbWaADwArAABP",
+    "startTime": "2025-11-26T02:30:36.954Z",
+    "endTime": "2025-11-26T02:30:37.990Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "hFB4InDn7v7etVrfAABy",
+    "startTime": "2025-11-26T02:30:48.096Z",
+    "endTime": "2025-11-26T02:30:49.118Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "n8j55VdKjL6hPNdBAAFi",
+    "startTime": "2025-11-26T02:38:02.501Z",
+    "endTime": "2025-11-26T02:38:03.515Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "_nSNyHfc6TPB6ZzgAAGu",
+    "startTime": "2025-11-26T02:38:39.458Z",
+    "endTime": "2025-11-26T02:38:40.427Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 0,
+    "completedSteps": [],
+    "troubleshootingPath": [],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "JEDk-R-PsQCaraQ4AAFk",
+    "startTime": "2025-11-26T02:38:03.432Z",
+    "endTime": "2025-11-26T02:38:41.416Z",
+    "duration": 38,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 0,
+    "completedSteps": [],
+    "troubleshootingPath": [],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "jR9qtuk5XiftJJgHAAGw",
+    "startTime": "2025-11-26T02:39:36.819Z",
+    "endTime": "2025-11-26T02:39:36.828Z",
+    "duration": 0,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "UtA-w-stLtwb5wd1AAH-",
+    "startTime": "2025-11-26T02:40:14.835Z",
+    "endTime": "2025-11-26T02:40:15.771Z",
+    "duration": 1,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 0,
+    "completedSteps": [],
+    "troubleshootingPath": [],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "JEDk-R-PsQCaraQ4AAFk",
+    "startTime": "2025-11-26T02:38:03.432Z",
+    "endTime": "2025-11-26T02:40:16.415Z",
+    "duration": 133,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 0,
+    "completedSteps": [],
+    "troubleshootingPath": [],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "JEDk-R-PsQCaraQ4AAFk",
+    "startTime": "2025-11-26T02:41:15.411Z",
+    "endTime": "2025-11-26T02:41:15.420Z",
+    "duration": 0,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 9,
+    "completedSteps": [],
+    "troubleshootingPath": [
+      {
+        "title": "Verify Customer Account & Shop ID",
+        "completed": false
+      },
+      {
+        "title": "Verify printer is powered on",
+        "completed": false
+      },
+      {
+        "title": "Check iPad connected to Slice WiFi",
+        "completed": false
+      },
+      {
+        "title": "Reboot the Epson TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Go to Settings > Printers in Slice app",
+        "completed": false
+      },
+      {
+        "title": "Tap 'Discover Printers' button",
+        "completed": false
+      },
+      {
+        "title": "Connect to discovered TMm30 printer",
+        "completed": false
+      },
+      {
+        "title": "Print test receipt to verify",
+        "completed": false
+      },
+      {
+        "title": "Check printer USB/Bluetooth connection",
+        "completed": false
+      }
+    ],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "UtA-w-stLtwb5wd1AAH-",
+    "startTime": "2025-11-26T02:40:14.835Z",
+    "endTime": "2025-11-26T02:41:54.024Z",
+    "duration": 99,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 0,
+    "completedSteps": [],
+    "troubleshootingPath": [],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  },
+  {
+    "id": "jIpvCug7WKgTRlNFAAJI",
+    "startTime": "2025-11-26T02:41:52.429Z",
+    "endTime": "2025-11-26T02:41:54.414Z",
+    "duration": 2,
+    "transcript": [],
+    "overallSentiment": 0,
+    "issueResolved": false,
+    "stepsCompleted": 0,
+    "totalSteps": 0,
+    "completedSteps": [],
+    "troubleshootingPath": [],
+    "recommendedFollowUp": [
+      "Provide additional training materials"
+    ],
+    "agentNotes": ""
+  }
+]

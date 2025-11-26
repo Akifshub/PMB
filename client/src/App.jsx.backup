@@ -1,0 +1,673 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Phone, Clock, X, CheckCircle, Activity, Wifi, Check, CheckSquare, MessageSquare } from 'lucide-react';
+import socketAPI from './api/socket';
+
+const PickMyBrain = () => {
+  const [callState, setCallState] = useState('idle');
+  const [sentiment, setSentiment] = useState(50);
+  const [callTime, setCallTime] = useState(0);
+  const [transcript, setTranscript] = useState([]);
+  const [actions, setActions] = useState([]);
+  const [isConnected, setIsConnected] = useState(false);
+  const [callSummary, setCallSummary] = useState(null);
+  const transcriptRef = useRef(null);
+
+  // Advanced Pizza Slice Character Component with Personality
+  const PizzaSliceCharacter = ({ sentiment }) => {
+    const [isBlinking, setIsBlinking] = useState(false);
+    const [armAnimation, setArmAnimation] = useState('idle');
+    const [isThinking, setIsThinking] = useState(false);
+    const [personality, setPersonality] = useState({ mood: 'neutral', gesture: 'idle' });
+
+    // Blink animation
+    useEffect(() => {
+      const blinkInterval = setInterval(() => {
+        setIsBlinking(true);
+        setTimeout(() => setIsBlinking(false), 150);
+      }, 3000 + Math.random() * 2000);
+      return () => clearInterval(blinkInterval);
+    }, []);
+
+    // Thinking animation based on call state
+    useEffect(() => {
+      if (callState === 'active' && transcript.length > 0) {
+        setIsThinking(true);
+        setTimeout(() => setIsThinking(false), 1500);
+      }
+    }, [transcript.length, callState]);
+
+    // Personality updates based on sentiment and state
+    useEffect(() => {
+      let newMood = 'neutral';
+      let newGesture = 'idle';
+      
+      if (sentiment < 25) {
+        newMood = 'worried';
+        setArmAnimation('concerned');
+      } else if (sentiment < 40) {
+        newMood = 'concerned';  
+        setArmAnimation('thinking');
+      } else if (sentiment < 60) {
+        newMood = 'focused';
+        setArmAnimation(callState === 'active' ? 'working' : 'idle');
+      } else if (sentiment < 80) {
+        newMood = 'happy';
+        setArmAnimation('confident');
+      } else {
+        newMood = 'excited';
+        setArmAnimation('celebrating');
+      }
+      
+      setPersonality({ mood: newMood, gesture: newGesture });
+    }, [sentiment, callState]);
+
+    const getEmotionalState = () => {
+      if (sentiment < 25) return 'worried';
+      if (sentiment < 40) return 'concerned';
+      if (sentiment < 60) return 'focused';
+      if (sentiment < 80) return 'happy';
+      return 'excited';
+    };
+
+    const emotionalState = getEmotionalState();
+
+    const getEyeStyle = () => {
+      if (isBlinking) return 'scaleY-0';
+      switch (emotionalState) {
+        case 'worried': return 'translate-y-0.5 scale-90';
+        case 'concerned': return 'translate-y-0.5';
+        case 'focused': return 'scale-105';
+        case 'happy': return 'scale-110 translate-y-0.5';
+        case 'excited': return 'scale-125 translate-y-1';
+        default: return 'scale-100';
+      }
+    };
+
+    const getMouthPath = () => {
+      switch (emotionalState) {
+        case 'worried': return 'M 12 18 Q 13 20 14 18';
+        case 'concerned': return 'M 12 18 L 14 18';
+        case 'focused': return 'M 12 17 Q 13 15 14 17';
+        case 'happy': return 'M 11 16 Q 13 13 15 16';
+        case 'excited': return 'M 10 16 Q 13 11 16 16';
+        default: return 'M 12 17 Q 13 16 14 17';
+      }
+    };
+
+    const getArmPositions = () => {
+      switch (armAnimation) {
+        case 'concerned':
+          return {
+            leftArm: 'M6 18 L2 16 M2 16 L1 18',
+            rightArm: 'M24 18 L28 16 M28 16 L29 18'
+          };
+        case 'celebrating':
+          return {
+            leftArm: 'M6 18 L2 10 M2 10 L0 12',
+            rightArm: 'M24 18 L28 10 M28 10 L30 12'
+          };
+        case 'working':
+          return {
+            leftArm: 'M6 18 L3 20 M3 20 L2 18',
+            rightArm: 'M24 18 L27 15 M27 15 L29 17'
+          };
+        case 'thinking':
+          return {
+            leftArm: 'M6 18 L3 15 M3 15 L1 16',
+            rightArm: 'M24 18 L27 12 M27 12 L29 14'
+          };
+        case 'confident':
+          return {
+            leftArm: 'M6 18 L3 17 M3 17 L1 19',
+            rightArm: 'M24 18 L27 17 M27 17 L29 19'
+          };
+        default:
+          return {
+            leftArm: 'M6 18 L3 22 M3 22 L2 20',
+            rightArm: 'M24 18 L27 22 M27 22 L28 20'
+          };
+      }
+    };
+
+    const armPositions = getArmPositions();
+
+    return (
+      <div className="relative w-32 h-32 mx-auto mb-6">
+        {/* Interactive Character */}
+        <div className={`transition-all duration-500 transform cursor-pointer ${\n          callState === 'active' ? 'scale-105 translate-y-1' : 'hover:scale-110'\n        } ${\n          emotionalState === 'excited' ? 'animate-bounce' : ''\n        }`}>\n          \n          {/* Glow Effect */}\n          <div className={`absolute inset-0 rounded-full opacity-30 blur-xl transition-colors duration-500 ${\n            emotionalState === 'excited' ? 'animate-pulse bg-green-400' :\n            emotionalState === 'happy' ? 'bg-blue-400' :\n            emotionalState === 'worried' ? 'bg-red-400 animate-pulse' :\n            'bg-yellow-400'\n          }`} />\n          \n          <svg viewBox=\"0 0 30 30\" className=\"w-full h-full drop-shadow-lg relative z-10\">\n            {/* Enhanced Gradients */}\n            <defs>\n              <linearGradient id=\"pizzaGradient\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n                <stop offset=\"0%\" stopColor=\"#FCD34D\" />\n                <stop offset=\"50%\" stopColor=\"#F59E0B\" />\n                <stop offset=\"100%\" stopColor=\"#D97706\" />\n              </linearGradient>\n              <linearGradient id=\"crustGradient\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n                <stop offset=\"0%\" stopColor=\"#92400E\" />\n                <stop offset=\"100%\" stopColor=\"#78350F\" />\n              </linearGradient>\n              <filter id=\"shadow\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\">\n                <feDropShadow dx=\"2\" dy=\"2\" stdDeviation=\"2\" floodOpacity=\"0.3\"/>\n              </filter>\n            </defs>\n            \n            {/* Character Shadow */}\n            <ellipse cx=\"15\" cy=\"28\" rx=\"12\" ry=\"2\" fill=\"black\" opacity=\"0.1\" />\n            \n            {/* Pizza Body */}\n            <path\n              d=\"M15 3 L4 26 L26 26 Z\"\n              fill=\"url(#pizzaGradient)\"\n              stroke=\"url(#crustGradient)\"\n              strokeWidth=\"1.5\"\n              filter=\"url(#shadow)\"\n            />\n            \n            {/* Crust Detail */}\n            <path\n              d=\"M4 26 Q6 28 8 26 Q10 28 12 26 Q14 28 15 26 Q16 28 18 26 Q20 28 22 26 Q24 28 26 26\"\n              fill=\"url(#crustGradient)\"\n            />\n            \n            {/* Cheese Details */}\n            <ellipse cx=\"10\" cy=\"12\" rx=\"3\" ry=\"2\" fill=\"#FEF3C7\" opacity=\"0.8\" />\n            <ellipse cx=\"20\" cy=\"15\" rx=\"4\" ry=\"2.5\" fill=\"#FEF3C7\" opacity=\"0.8\" />\n            <ellipse cx=\"15\" cy=\"8\" rx=\"2\" ry=\"1.5\" fill=\"#FEF3C7\" opacity=\"0.8\" />\n            <ellipse cx=\"8\" cy=\"20\" rx=\"2.5\" ry=\"1.5\" fill=\"#FEF3C7\" opacity=\"0.8\" />\n            <ellipse cx=\"22\" cy=\"10\" rx=\"1.5\" ry=\"1\" fill=\"#FEF3C7\" opacity=\"0.8\" />\n            \n            {/* Enhanced Pepperoni */}\n            <g>\n              <circle cx=\"12\" cy=\"14\" r=\"2\" fill=\"#DC2626\" />\n              <circle cx=\"12.5\" cy=\"13.5\" r=\"0.5\" fill=\"#EF4444\" opacity=\"0.6\" />\n              \n              <circle cx=\"18\" cy=\"12\" r=\"1.8\" fill=\"#DC2626\" />\n              <circle cx=\"18.5\" cy=\"11.5\" r=\"0.4\" fill=\"#EF4444\" opacity=\"0.6\" />\n              \n              <circle cx=\"16\" cy=\"20\" r=\"2\" fill=\"#DC2626\" />\n              <circle cx=\"16.5\" cy=\"19.5\" r=\"0.5\" fill=\"#EF4444\" opacity=\"0.6\" />\n              \n              <circle cx=\"9\" cy=\"17\" r=\"1.5\" fill=\"#DC2626\" />\n              <circle cx=\"9.5\" cy=\"16.5\" r=\"0.3\" fill=\"#EF4444\" opacity=\"0.6\" />\n            </g>\n            \n            {/* Expressive Eyes */}\n            <g className={`transition-all duration-200 transform-origin-center ${getEyeStyle()}`}>\n              {/* Eye whites */}\n              <ellipse cx=\"11\" cy=\"7\" rx=\"2\" ry=\"1.5\" fill=\"white\" />\n              <ellipse cx=\"19\" cy=\"7\" rx=\"2\" ry=\"1.5\" fill=\"white\" />\n              \n              {/* Pupils with personality */}\n              <circle cx=\"11\" cy=\"7\" r=\"1.2\" fill=\"#1F2937\" />\n              <circle cx=\"19\" cy=\"7\" r=\"1.2\" fill=\"#1F2937\" />\n              \n              {/* Eye highlights */}\n              <circle cx=\"11.5\" cy=\"6.5\" r=\"0.5\" fill=\"white\" opacity=\"0.9\" />\n              <circle cx=\"19.5\" cy=\"6.5\" r=\"0.5\" fill=\"white\" opacity=\"0.9\" />\n              \n              {/* Eyebrows */}\n              <path d=\"M9 5 Q11 4 13 5\" stroke=\"#78350F\" strokeWidth=\"1\" fill=\"none\" strokeLinecap=\"round\" />\n              <path d=\"M17 5 Q19 4 21 5\" stroke=\"#78350F\" strokeWidth=\"1\" fill=\"none\" strokeLinecap=\"round\" />\n            </g>\n            \n            {/* Dynamic Mouth */}\n            <path\n              d={getMouthPath()}\n              stroke=\"#78350F\"\n              strokeWidth=\"1.5\"\n              fill={emotionalState === 'excited' || emotionalState === 'happy' ? '#DC2626' : 'none'}\n              strokeLinecap=\"round\"\n              className=\"transition-all duration-300\"\n            />\n            \n            {/* Animated Arms */}\n            <g className={`transition-all duration-500 ${armAnimation === 'celebrating' ? 'animate-pulse' : ''}`}>\n              <path d={armPositions.leftArm} stroke=\"#F59E0B\" strokeWidth=\"2\" strokeLinecap=\"round\" fill=\"none\" />\n              <path d={armPositions.rightArm} stroke=\"#F59E0B\" strokeWidth=\"2\" strokeLinecap=\"round\" fill=\"none\" />\n              \n              {/* Hand details */}\n              <circle cx=\"1\" cy=\"18\" r=\"1\" fill=\"#F59E0B\" />\n              <circle cx=\"29\" cy=\"18\" r=\"1\" fill=\"#F59E0B\" />\n            </g>\n            \n            {/* Legs */}\n            <g>\n              <path d=\"M10 26 L8 29 M8 29 L7 28\" stroke=\"#F59E0B\" strokeWidth=\"2\" strokeLinecap=\"round\" fill=\"none\" />\n              <path d=\"M20 26 L22 29 M22 29 L23 28\" stroke=\"#F59E0B\" strokeWidth=\"2\" strokeLinecap=\"round\" fill=\"none\" />\n              \n              {/* Feet */}\n              <ellipse cx=\"7\" cy=\"29\" rx=\"1.5\" ry=\"0.8\" fill=\"#F59E0B\" />\n              <ellipse cx=\"23\" cy=\"29\" rx=\"1.5\" ry=\"0.8\" fill=\"#F59E0B\" />\n            </g>\n            \n            {/* Thinking Bubbles */}\n            {isThinking && (\n              <g className=\"animate-pulse\">\n                <circle cx=\"22\" cy=\"4\" r=\"1\" fill=\"#E5E7EB\" opacity=\"0.8\" />\n                <circle cx=\"25\" cy=\"3\" r=\"0.8\" fill=\"#E5E7EB\" opacity=\"0.6\" />\n                <circle cx=\"27\" cy=\"2\" r=\"0.5\" fill=\"#E5E7EB\" opacity=\"0.4\" />\n              </g>\n            )}\n            \n            {/* Sparkles for Excitement */}\n            {emotionalState === 'excited' && (\n              <g>\n                <circle cx=\"5\" cy=\"5\" r=\"0.5\" fill=\"#FDE047\" className=\"animate-ping\" />\n                <circle cx=\"25\" cy=\"5\" r=\"0.5\" fill=\"#FDE047\" className=\"animate-ping\" style={{animationDelay: '0.2s'}} />\n                <circle cx=\"15\" cy=\"1\" r=\"0.3\" fill=\"#FDE047\" className=\"animate-ping\" style={{animationDelay: '0.4s'}} />\n              </g>\n            )}\n          </svg>\n        </div>\n        \n        {/* Status Indicators */}\n        <div className=\"absolute -top-2 -right-2\">\n          {emotionalState === 'excited' && (\n            <div className=\"animate-bounce\">\n              <div className=\"w-5 h-5 bg-green-500 rounded-full flex items-center justify-center shadow-lg\">\n                <CheckCircle className=\"w-3 h-3 text-white\" />\n              </div>\n            </div>\n          )}\n          \n          {emotionalState === 'worried' && (\n            <div className=\"animate-pulse\">\n              <div className=\"w-5 h-5 bg-red-500 rounded-full flex items-center justify-center shadow-lg\">\n                <X className=\"w-3 h-3 text-white\" />\n              </div>\n            </div>\n          )}\n          \n          {callState === 'active' && (\n            <div className=\"animate-spin\">\n              <div className=\"w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center shadow-lg\">\n                <Activity className=\"w-3 h-3 text-white\" />\n              </div>\n            </div>\n          )}\n        </div>\n        \n        {/* Connection Status */}\n        <div className=\"absolute -bottom-2 -right-2\">\n          <div className={`w-3 h-3 rounded-full transition-colors duration-300 shadow-sm ${\n            isConnected ? 'bg-green-400 animate-pulse' : 'bg-gray-400'\n          }`} title={isConnected ? 'Connected' : 'Disconnected'} />\n        </div>\n      </div>\n    );\n  };
+
+  const initialActions = [
+    { id: 1, text: 'Verify printer is powered on', priority: 'high', completed: false },
+    { id: 2, text: 'Check iPad connected to Slice WiFi', priority: 'high', completed: false },
+    { id: 3, text: 'Reboot the Epson TMm30 printer', priority: 'high', completed: false },
+    { id: 4, text: 'Go to Settings > Printers in Slice app', priority: 'medium', completed: false },
+    { id: 5, text: 'Tap "Discover Printers" button', priority: 'medium', completed: false },
+    { id: 6, text: 'Connect to discovered TMm30 printer', priority: 'medium', completed: false },
+    { id: 7, text: 'Print test receipt to verify', priority: 'low', completed: false }
+  ];
+
+  useEffect(() => {
+    if (transcriptRef.current) {
+      transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight;
+    }
+  }, [transcript]);
+
+  useEffect(() => {
+    let interval;
+    if (callState === 'active') {
+      interval = setInterval(() => setCallTime(prev => prev + 1), 1000);
+    }
+    return () => clearInterval(interval);
+  }, [callState]);
+
+  // Pizza character personality system
+  const [pizzaPersonality, setPizzaPersonality] = useState({
+    mood: 'neutral',
+    gesture: 'idle',
+    isInteracting: false,
+    lastInteraction: null
+  });
+
+  // Character interaction system
+  useEffect(() => {
+    const updatePersonality = () => {
+      let newMood = 'neutral';
+      let newGesture = 'idle';
+      
+      if (callState === 'active') {
+        if (sentiment > 80) {
+          newMood = 'excited';
+          newGesture = 'celebrating';
+        } else if (sentiment < 30) {
+          newMood = 'concerned';
+          newGesture = 'worried';
+        } else {
+          newMood = 'focused';
+          newGesture = 'working';
+        }
+      } else if (troubleshootingSteps.length > 0) {
+        newMood = 'ready';
+        newGesture = 'pointing';
+      }
+      
+      setPizzaPersonality(prev => ({
+        ...prev,
+        mood: newMood,
+        gesture: newGesture,
+        lastInteraction: Date.now()
+      }));
+    };
+    
+    updatePersonality();
+  }, [callState, sentiment, troubleshootingSteps.length]);
+
+  // Character reactions to user interactions
+  const handlePizzaInteraction = (interactionType) => {
+    const interactionResponses = {
+      'button-press': { gesture: 'celebrating', mood: 'excited', duration: 1500 },
+      'hover-start': { gesture: 'waving', mood: 'friendly', duration: 1000 },
+      'hover-end': { gesture: 'idle', mood: 'neutral', duration: 500 },
+      'character-tap': { gesture: 'bouncing', mood: 'playful', duration: 2000 },
+      'character-hover': { gesture: 'curious', mood: 'engaged', duration: 1200 },
+      'active-character-tap': { gesture: 'working', mood: 'focused', duration: 1800 },
+      'active-character-hover': { gesture: 'acknowledging', mood: 'professional', duration: 1000 },
+      'reset': { gesture: 'waving-goodbye', mood: 'satisfied', duration: 2500 },
+      'hover-close': { gesture: 'questioning', mood: 'concerned', duration: 800 },
+      'step_toggle': { gesture: 'pointing', mood: 'helpful', duration: 1500 }
+    };
+
+    const response = interactionResponses[interactionType] || { 
+      gesture: 'idle', mood: 'neutral', duration: 1000 
+    };
+
+    setPizzaPersonality(prev => ({
+      ...prev,
+      isInteracting: true,
+      gesture: response.gesture,
+      mood: response.mood,
+      lastInteraction: Date.now()
+    }));
+    
+    // Add a subtle notification for fun interactions
+    if (['character-tap', 'active-character-tap'].includes(interactionType)) {
+      console.log('🍕 Pizza says: "Thanks for the interaction!"');
+    }
+    
+    setTimeout(() => {
+      setPizzaPersonality(prev => ({
+        ...prev,
+        isInteracting: false,
+        gesture: 'idle',
+        mood: callState === 'active' ? 'working' : 'neutral'
+      }));
+    }, response.duration);
+  };
+
+  useEffect(() => {
+    // Connect to socket
+    const socket = socketAPI.connect();
+    
+    socket.on('connect', () => {
+      setIsConnected(true);
+    });
+
+    socket.on('disconnect', () => {
+      setIsConnected(false);
+    });
+
+    // Set up event listeners
+    socketAPI.onCallStarted((data) => {
+      console.log('Call started:', data);
+      setCallState('active');
+      setCallTime(0);
+      setTranscript([]);
+      setSentiment(50);
+      setActions(initialActions);
+      setCallSummary(null);
+    });
+
+    socketAPI.onTranscriptUpdate((data) => {
+      console.log('Transcript update received:', data);
+      const sentimentScore = Math.max(0, Math.min(100, (data.sentiment?.score + 1) * 50 || 50));
+      setTranscript(prev => [...prev, {
+        speaker: data.speaker || 'customer',
+        text: data.line,
+        timestamp: data.timestamp,
+        sentiment: sentimentScore,
+        time: prev.length * 3 // Simple time increment
+      }]);
+      setSentiment(sentimentScore);
+      
+      // Auto-complete actions based on keywords
+      if (data.line.toLowerCase().includes('restart') || data.line.toLowerCase().includes('reboot')) {
+        setActions(prev => prev.map((action, i) => i <= 2 ? { ...action, completed: true } : action));
+      }
+      if (data.line.toLowerCase().includes('network') || data.line.toLowerCase().includes('internet')) {
+        setActions(prev => prev.map((action, i) => [1, 3, 4].includes(i) ? { ...action, completed: true } : action));
+      }
+      if (data.line.toLowerCase().includes('working') || data.line.toLowerCase().includes('online')) {
+        setActions(prev => prev.map(action => ({ ...action, completed: true })));
+      }
+    });
+    
+    // Step completion listener
+    socketAPI.getSocket().on('step_completed', (step) => {
+      console.log('Step completed:', step);
+      setTroubleshootingSteps(prev => {
+        const existingStepIndex = prev.findIndex(s => s.id === step.id);
+        if (existingStepIndex >= 0) {
+          const updated = [...prev];
+          updated[existingStepIndex] = { ...updated[existingStepIndex], ...step };
+          return updated;
+        } else {
+          return [...prev, step];
+        }
+      });
+      
+      // Also update the actions list to show completion
+      setActions(prev => {
+        const actionIndex = parseInt(step.id.split('_')[1]) - 1;
+        if (actionIndex >= 0 && actionIndex < prev.length) {
+          const updated = [...prev];
+          updated[actionIndex] = { ...updated[actionIndex], completed: true };
+          return updated;
+        }
+        return prev;
+      });
+    });
+
+    socketAPI.onSentimentUpdate((data) => {
+      const mappedSteps = data.steps.map((step, index) => ({
+        id: index + 1,
+        text: step.title,
+        priority: step.priority === 'critical' ? 'high' : step.priority === 'high' ? 'medium' : 'low',
+        completed: step.completed || false
+      }));
+      setActions(mappedSteps.slice(0, 7)); // Keep only 7 items to match design
+    });
+
+    socketAPI.onCallEnded((data) => {
+      console.log('Call ended:', data);
+      setCallState('summary');
+      setCallSummary(data.summary);
+    });
+
+    socketAPI.onDemoCallFinished(() => {
+      console.log('Demo call finished');
+      setTimeout(() => {
+        socketAPI.endCall();
+      }, 2000);
+    });
+
+    return () => {
+      socketAPI.disconnect();
+    };
+  }, [callTime]);
+
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const startCall = () => {
+    console.log('Starting demo call...');
+    if (isConnected) {
+      socketAPI.startDemoCall();
+    } else {
+      console.log('Not connected to server');
+    }
+  };
+
+  const getSentimentLabel = () => {
+    if (sentiment < 40) return { text: 'Frustrated', color: 'text-red-600', bg: 'bg-red-50' };
+    if (sentiment < 70) return { text: 'Neutral', color: 'text-amber-600', bg: 'bg-amber-50' };
+    return { text: 'Satisfied', color: 'text-emerald-600', bg: 'bg-emerald-50' };
+  };
+
+  if (callState === 'idle') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-8">
+        <div className="bg-white rounded-3xl p-12 max-w-md w-full text-center shadow-2xl">
+          <div className="mb-8 pizza-interactive" 
+               onClick={() => handlePizzaInteraction('character-tap')}
+               onMouseEnter={() => handlePizzaInteraction('character-hover')}
+               title="Hey there! I'm your AI support buddy 🍕">
+            <PizzaSliceCharacter sentiment={75} />
+          </div>
+          <h1 className="text-4xl font-bold text-gray-800 mb-3">Pick My Brain</h1>
+          <p className="text-gray-600 mb-8 text-lg">AI Assistant for Support Calls</p>
+          <div className={`rounded-xl p-4 mb-8 border ${
+            isConnected 
+              ? 'bg-emerald-50 border-emerald-200' 
+              : 'bg-red-50 border-red-200'
+          }`}>
+            <p className={`text-sm font-medium ${
+              isConnected ? 'text-emerald-700' : 'text-red-700'
+            }`}>
+              {isConnected ? '● Ready for incoming calls' : '● Connecting to server...'}
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              handlePizzaInteraction('button-press');
+              startCall();
+            }}
+            disabled={!isConnected}
+            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-xl font-semibold text-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed btn-pizza-enhanced group"
+            onMouseEnter={() => handlePizzaInteraction('hover-start')}
+            onMouseLeave={() => handlePizzaInteraction('hover-end')}
+          >
+            <Phone className="w-5 h-5" />
+            Start Demo Call
+            <div className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              🍕
+            </div>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (callState === 'summary') {
+    const avgSentiment = transcript.length > 0 ? Math.round(transcript.reduce((acc, t) => acc + t.sentiment, 0) / transcript.length) : 50;
+    const completedActions = actions.filter(a => a.completed).length;
+    
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-8">
+        <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 flex items-center justify-between">
+            <div>
+              <h2 className="text-3xl font-bold text-white">Call Summary</h2>
+              <p className="text-blue-100 mt-1">Duration: {formatTime(callTime)} • Final Sentiment: {sentiment}%</p>
+            </div>
+            <button
+              onClick={() => {
+                handlePizzaInteraction('reset');
+                setCallState('idle');
+              }}
+              className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition btn-pizza-enhanced group"
+              onMouseEnter={() => handlePizzaInteraction('hover-close')}
+            >
+              <X className="w-5 h-5 text-white" />
+              <div className="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-xs text-white bg-black/50 px-2 py-1 rounded">
+                🍕 Reset
+              </div>
+            </button>
+          </div>
+
+          <div className="p-8 space-y-6">
+            {/* Statistics Row */}
+            <div className="grid grid-cols-4 gap-4">
+              <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 border border-blue-200">
+                <div className="text-blue-600 text-sm font-medium mb-1">Call Duration</div>
+                <div className="text-2xl font-bold text-gray-800">{formatTime(callTime)}</div>
+              </div>
+              <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl p-4 border border-emerald-200">
+                <div className="text-emerald-600 text-sm font-medium mb-1">Final Sentiment</div>
+                <div className="text-2xl font-bold text-gray-800">{sentiment}%</div>
+              </div>
+              <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4 border border-purple-200">
+                <div className="text-purple-600 text-sm font-medium mb-1">Avg Sentiment</div>
+                <div className="text-2xl font-bold text-gray-800">{avgSentiment}%</div>
+              </div>
+              <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-4 border border-amber-200">
+                <div className="text-amber-600 text-sm font-medium mb-1">Steps Completed</div>
+                <div className="text-2xl font-bold text-gray-800">{completedActions}/{actions.length}</div>
+              </div>
+            </div>
+
+            {/* Main Content */}
+            <div className="grid grid-cols-3 gap-6">
+              {/* Transcript */}
+              <div className="col-span-1 bg-gray-50 rounded-xl p-5 max-h-96 overflow-y-auto border border-gray-200">
+                <h3 className="text-lg font-semibold mb-4 text-gray-800">Complete Transcript</h3>
+                <div className="space-y-2">
+                  {transcript.map((msg, idx) => (
+                    <div key={idx} className={msg.speaker === 'agent' ? 'text-right' : 'text-left'}>
+                      <div className={`inline-block max-w-[90%] p-3 rounded-lg text-sm ${
+                        msg.speaker === 'agent' 
+                          ? 'bg-blue-500 text-white rounded-br-none' 
+                          : 'bg-white text-gray-800 border border-gray-300 rounded-bl-none'
+                      }`}>
+                        <p className={`text-xs mb-1 ${msg.speaker === 'agent' ? 'text-blue-100' : 'text-gray-500'}`}>
+                          {msg.speaker === 'agent' ? 'Agent' : 'Customer'}
+                        </p>
+                        <p>{msg.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sentiment Timeline */}
+              <div className="col-span-1 bg-gray-50 rounded-xl p-5 border border-gray-200">
+                <h3 className="text-lg font-semibold mb-4 text-gray-800">Sentiment Over Time</h3>
+                <div className="h-64 flex items-end justify-between gap-0.5">
+                  {transcript.map((msg, idx) => (
+                    <div key={idx} className="flex-1 flex flex-col justify-end">
+                      <div 
+                        className={`w-full rounded-t transition-all ${
+                          msg.sentiment < 40 ? 'bg-red-500' : 
+                          msg.sentiment < 70 ? 'bg-amber-500' : 
+                          'bg-emerald-500'
+                        }`}
+                        style={{ height: `${msg.sentiment}%` }}
+                      ></div>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex justify-between text-xs text-gray-500 mt-3">
+                  <span>Start</span>
+                  <span>End</span>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="col-span-1 bg-gray-50 rounded-xl p-5 border border-gray-200">
+                <h3 className="text-lg font-semibold mb-4 text-gray-800">Steps Completed</h3>
+                <div className="space-y-2">
+                  {actions.map(action => (
+                    <div key={action.id} className={`flex items-start gap-3 p-3 rounded-lg ${
+                      action.completed ? 'bg-emerald-100 border border-emerald-300' : 'bg-white border border-gray-300'
+                    }`}>
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                        action.completed ? 'bg-emerald-500' : 'bg-gray-300'
+                      }`}>
+                        {action.completed && <CheckCircle className="w-4 h-4 text-white" />}
+                      </div>
+                      <span className={`text-sm ${action.completed ? 'text-emerald-800 line-through' : 'text-gray-700'}`}>
+                        {action.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="mt-5 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-semibold text-blue-900 text-sm mb-2">Issue Resolution</h4>
+                  <p className="text-xs text-blue-700">
+                    {callSummary?.issueResolved ? 'Issue successfully resolved through troubleshooting steps.' : 'Issue requires further investigation or escalation.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const sentimentLabel = getSentimentLabel();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="bg-white rounded-2xl shadow-lg p-4 mb-6 flex items-center justify-between border border-gray-200">
+          <div className="flex items-center gap-4">
+            <div className="w-24 h-24 pizza-interactive cursor-pointer" 
+                 onClick={() => handlePizzaInteraction('active-character-tap')}
+                 onMouseEnter={() => handlePizzaInteraction('active-character-hover')}
+                 title={`I'm ${sentiment > 70 ? 'feeling great' : sentiment > 40 ? 'working hard' : 'concerned'} about this call! 🍕`}>
+              <PizzaSliceCharacter sentiment={sentiment} />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-800">Pick My Brain</h1>
+              <p className="text-gray-600 text-sm">AI Support Assistant</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className={`${sentimentLabel.bg} px-4 py-2 rounded-lg border-2 ${sentimentLabel.color.replace('text', 'border')}`}>
+              <div className="text-xs text-gray-600 mb-0.5">Sentiment</div>
+              <div className={`text-lg font-bold ${sentimentLabel.color}`}>{sentiment}%</div>
+            </div>
+            <div className="bg-gray-100 px-4 py-2 rounded-lg border border-gray-300">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-gray-600" />
+                <span className="text-gray-800 font-mono font-semibold">{formatTime(callTime)}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 bg-red-100 px-4 py-2 rounded-lg border border-red-300">
+              <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+              <span className="text-red-700 text-sm font-semibold">LIVE</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="grid grid-cols-3 gap-6">
+          {/* Transcript */}
+          <div className="col-span-2 bg-white rounded-2xl shadow-lg p-6 border border-gray-200">
+            <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+              <Phone className="w-5 h-5 text-blue-600" />
+              Live Transcript
+            </h2>
+            <div 
+              ref={transcriptRef}
+              className="h-[500px] overflow-y-auto space-y-3 pr-2"
+            >
+              {transcript.length === 0 ? (
+                <div className="flex flex-col items-center justify-center h-full text-gray-500">
+                  <div className="text-4xl mb-4">🎤</div>
+                  <p className="text-center">
+                    {callState === 'active' 
+                      ? 'Starting conversation...' 
+                      : 'Click "Start Demo Call" to begin'
+                    }
+                  </p>
+                </div>
+              ) : (
+                transcript.map((msg, idx) => (
+                <div key={idx} className={`flex ${msg.speaker === 'agent' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`max-w-[80%] p-4 rounded-2xl ${
+                    msg.speaker === 'agent' 
+                      ? 'bg-blue-500 text-white rounded-br-none' 
+                      : 'bg-gray-100 text-gray-800 rounded-bl-none border border-gray-300'
+                  }`}>
+                    <p className={`text-xs mb-1 ${msg.speaker === 'agent' ? 'text-blue-100' : 'text-gray-500'}`}>
+                      {msg.speaker === 'agent' ? 'Agent' : 'Customer'} • {formatTime(msg.time || 0)}
+                    </p>
+                    <p className="text-sm">{msg.text}</p>
+                  </div>
+                </div>
+              ))
+              )}
+            </div>
+          </div>
+
+          {/* Troubleshooting Steps */}
+          <div className="col-span-1 bg-white rounded-2xl shadow-lg p-6 border border-gray-200">
+            <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+              <Activity className="w-5 h-5 text-indigo-600" />
+              Troubleshooting Steps
+            </h2>
+            <div className="space-y-3">
+              {actions.map(action => (
+                <label key={action.id} className="flex items-start gap-3 p-3 rounded-lg border-2 border-gray-200 hover:border-blue-300 cursor-pointer transition-all group interactive-glow">
+                  <input
+                    type="checkbox"
+                    checked={action.completed}
+                    onChange={() => {
+                      handlePizzaInteraction('step_toggle');
+                      setActions(prev => prev.map(a => 
+                        a.id === action.id ? { ...a, completed: !a.completed } : a
+                      ));
+                    }}
+                    className="w-5 h-5 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500 mt-0.5"
+                  />
+                  <div className="flex-1">
+                    <span className={`text-sm font-medium ${action.completed ? 'line-through text-gray-400' : 'text-gray-800'}`}>
+                      {action.text}
+                    </span>
+                    <div className="flex items-center gap-1 mt-1">
+                      <span className={`text-xs px-2 py-0.5 rounded-full ${
+                        action.priority === 'high' ? 'bg-red-100 text-red-700' :
+                        action.priority === 'medium' ? 'bg-amber-100 text-amber-700' :
+                        'bg-gray-100 text-gray-600'
+                      }`}>
+                        {action.priority}
+                      </span>
+                    </div>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0) rotate(0deg); }
+          25% { transform: translateX(-3px) rotate(-2deg); }
+          75% { transform: translateX(3px) rotate(2deg); }
+        }
+        .animate-shake {
+          animation: shake 0.6s ease-in-out infinite;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default PickMyBrain;
